@@ -44,35 +44,36 @@ UGTS_META = {
         "label": "Mina San Marcos",
         "provincia": "Huari, Áncash",
         "color": "#5b9cf6",
-        "mapa_x": 32.0,   # % posición X en el mapa
-        "mapa_y": 14.0,   # % posición Y en el mapa
+        "mapa_x": 59.4,   # % posición X en el mapa
+        "mapa_y": 19.0,   # % posición Y en el mapa
     },
     "huallanca": {
         "label": "Huallanca",
         "provincia": "Bolognesi, Áncash",
         "color": "#a78bfa",
-        "mapa_x": 67.0,
-        "mapa_y": 28.0,
+        "mapa_x": 68.0,
+        "mapa_y": 54.5,
     },
     "huarmey": {
         "label": "Huarmey",
         "provincia": "Huarmey, Áncash",
         "color": "#f87171",
-        "mapa_x": 24.0,
-        "mapa_y": 41.0,
+        "mapa_x": 23.0,
+        "mapa_y": 65.2,
     },
     "valle_fortaleza": {
         "label": "Valle Fortaleza",
         "provincia": "Recuay / Bolognesi, Áncash",
         "color": "#34d399",
-        "mapa_x": 53.0,
-        "mapa_y": 56.0,
+        "mapa_x": 50.2,
+        "mapa_y": 50.4,
     },
 }
 
-# Umbrales de alerta (calibrados 2026-06-30)
+# Umbrales de alerta (modelo v2, recalibrados 2026-11-18 sobre OOF).
+# Con --desde-carpeta se toman de modelo_meta.json (manda el modelo).
 UMBRAL_ALTO  = 0.80
-UMBRAL_MEDIO = 0.44
+UMBRAL_MEDIO = 0.63
 
 # 3 niveles para Antamina (NO tiene MEDIO ALTO)
 NIVEL_ORDER = ["BAJO", "MEDIO", "ALTO"]
@@ -84,7 +85,7 @@ def fetch_tab(sheet_id, tab_name):
     import urllib.request
     url = (
         f"https://docs.google.com/spreadsheets/d/{sheet_id}"
-        f"/gviz/tq?tqx=out:csv&sheet={tab_name}"
+        f"/gviz/tq?tqx=out:csv&headers=1&sheet={tab_name}"  # headers=1: una sola fila de encabezado
     )
     try:
         with urllib.request.urlopen(url, timeout=30) as resp:
@@ -93,6 +94,24 @@ def fetch_tab(sheet_id, tab_name):
     except Exception as exc:
         print(f"[export] no se pudo leer '{tab_name}': {exc}", file=sys.stderr)
         return []
+
+
+TABS = ["scoring_modelo", "scoring_separadas", "features_historicas", "calibracion_modelo",
+        "calendario_criticidad", "alertas_electorales_2026", "eventos_historicos", "actores_criticos"]
+
+
+def read_local_tab(carpeta, tab_name):
+    """Lee <carpeta>/<tab_name>.csv (paquete export_dashboard/ del repo ML)."""
+    ruta = Path(carpeta) / f"{tab_name}.csv"
+    if not ruta.exists():
+        raise FileNotFoundError(f"falta {ruta}")
+    with ruta.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def read_local_meta(carpeta):
+    ruta = Path(carpeta) / "modelo_meta.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
 
 
 # ── Utilidades ─────────────────────────────────────────────────────────────────
@@ -474,24 +493,47 @@ def build_actores_criticos(actores_rows):
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    global UMBRAL_ALTO, UMBRAL_MEDIO
     parser = argparse.ArgumentParser()
     parser.add_argument("--sheet-id", default=SHEET_ID, help="ID del Google Sheet de Antamina")
+    parser.add_argument("--desde-carpeta", default=None,
+                        help="lee los CSV + modelo_meta.json de esta carpeta (export_dashboard/ del repo ML) "
+                             "en vez del Google Sheet")
     args = parser.parse_args()
     sheet_id = args.sheet_id
+    meta_modelo = {}
 
-    if sheet_id == "REEMPLAZAR_CON_ID_DEL_SHEET":
-        print("ERROR: Debes configurar SHEET_ID en el script o pasar --sheet-id=<ID>", file=sys.stderr)
+    if args.desde_carpeta:
+        carpeta = Path(args.desde_carpeta)
+        print(f"Leyendo paquete local {carpeta}...")
+        tabs = {t: read_local_tab(carpeta, t) for t in TABS}
+        meta_modelo = read_local_meta(carpeta)
+        if "umbral_alto" in meta_modelo and "umbral_medio" in meta_modelo:
+            UMBRAL_ALTO, UMBRAL_MEDIO = float(meta_modelo["umbral_alto"]), float(meta_modelo["umbral_medio"])
+        fuente = f"paquete local export_dashboard (modelo {meta_modelo.get('version', 's/v')})"
+    else:
+        if sheet_id == "REEMPLAZAR_CON_ID_DEL_SHEET":
+            print("ERROR: Debes configurar SHEET_ID en el script o pasar --sheet-id=<ID>", file=sys.stderr)
+            sys.exit(1)
+        print(f"Leyendo Sheet {sheet_id}...")
+        tabs = {t: fetch_tab(sheet_id, t) for t in TABS}
+        fuente = f"Google Sheet {sheet_id}"
+
+    vacias = [t for t, rows in tabs.items() if not rows]
+    if vacias:
+        print(f"ERROR: pestañas vacías o ilegibles: {vacias}. No se escribe data.json.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"Leyendo Sheet {sheet_id}...")
-    scoring_modelo      = fetch_tab(sheet_id, "scoring_modelo")
-    scoring_separadas   = fetch_tab(sheet_id, "scoring_separadas")
-    features_hist       = fetch_tab(sheet_id, "features_historicas")
-    calibracion_raw     = fetch_tab(sheet_id, "calibracion_modelo")
-    calendario_raw      = fetch_tab(sheet_id, "calendario_criticidad")
-    alertas_elec_raw    = fetch_tab(sheet_id, "alertas_electorales_2026")
-    eventos_raw         = fetch_tab(sheet_id, "eventos_historicos")
-    actores_raw         = fetch_tab(sheet_id, "actores_criticos")
+    scoring_modelo      = tabs["scoring_modelo"]
+    scoring_separadas   = tabs["scoring_separadas"]
+    features_hist       = tabs["features_historicas"]
+    calibracion_raw     = tabs["calibracion_modelo"]
+    calendario_raw      = tabs["calendario_criticidad"]
+    alertas_elec_raw    = tabs["alertas_electorales_2026"]
+    eventos_raw         = tabs["eventos_historicos"]
+    actores_raw         = tabs["actores_criticos"]
 
     today = date.today()
     proximas          = build_proxima_fecha_critica(calendario_raw, today)
@@ -508,13 +550,19 @@ def main():
     data = {
         "meta": {
             "generado_en": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "sheet_id": sheet_id,
-            "modelo": "logistic_regression",
-            "horizonte_dias": 30,
+            "fuente": fuente,
+            "sheet_id": sheet_id if not args.desde_carpeta else None,
+            "modelo": meta_modelo.get("modelo", "logistic_regression"),
+            "version_modelo": meta_modelo.get("version"),
+            "horizonte_dias": int(meta_modelo.get("horizonte_dias", 30)),
             "umbral_alto": UMBRAL_ALTO,
             "umbral_medio": UMBRAL_MEDIO,
             "n_niveles": 3,
             "semana_mas_reciente": max(semanas_live) if semanas_live else None,
+            "metricas_oof": meta_modelo.get("metricas_oof"),
+            "entrenado_hasta": meta_modelo.get("entrenado_hasta"),
+            # fecha de actualización del catálogo de actores (= generación del paquete del modelo)
+            "actores_criticos_actualizado": meta_modelo.get("version") or date.today().isoformat(),
         },
         "zonas": zonas,
         "serie_tiempo": serie_tiempo,

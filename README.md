@@ -5,22 +5,28 @@ Dashboard estático de alertas tempranas de conflicto social para las 4 UGTs de 
 ## Arquitectura
 
 ```
-Google Sheet → export_sheet_antamina.py → data/data.json → index.html
+repo ML (c:\proyectos\ML alertas) → export_dashboard/ (CSV + modelo_meta.json)
+      → scripts/export_sheet_antamina.py --desde-carpeta → data/data.json → index.html
 ```
 
-## Flujo semanal (cada viernes)
+El Google Sheet sigue soportado como fuente alternativa (sin `--desde-carpeta`),
+pero ya no es necesario: el script lee el paquete del modelo directamente.
 
-1. Correr `score_ancash.py` en el repo ML (`c:\ML alertas`)
-2. Pegar los 4 valores en la pestaña `scoring_modelo` del Sheet
-3. Agregar 4 filas en la pestaña `scoring_separadas`
-4. Desde esta carpeta: `python scripts/export_sheet_antamina.py`
-5. `git add data/data.json && git commit -m "scoring YYYY-MM-DD" && git push`
+## Flujo semanal
+
+1. Copiar al repo ML (`c:\proyectos\ML alertas\src\data\`) los archivos nuevos:
+   `dataIncidentes.xlsx`, `dataFormulario.xlsx` y los reportes de Antamina.
+2. Desde `c:\proyectos\ML alertas`: `powershell -ExecutionPolicy Bypass -File actualizar_dashboard.ps1`
+   (reentrena, exporta y valida el paquete, y regenera `data/data.json`).
+3. Desde esta carpeta:
+   `git add data/data.json && git commit -m "scoring YYYY-MM-DD" && git push`
 
 ## Configuración
 
-- **Google Sheet ID:** `1MynxHolQszQYAoGn9V6XhpelN7ru2AxybzqUtp6soPg`
-- **Modelo:** Logistic Regression · horizonte 30 días · `y_30`
-- **Umbrales:** ALTO ≥ 80% · MEDIO 44–79% · BAJO < 44%
+- **Modelo:** v2 (2026-11-18) · Logistic Regression · horizonte 30 días · `y_30`
+- **Umbrales:** ALTO ≥ 80% · MEDIO 63–79% · BAJO < 63% (se leen de `modelo_meta.json`)
+- **Semana:** se identifica por su domingo de cierre (`YYYY-MM-DD`)
+- **Google Sheet ID (fuente alternativa):** `1MynxHolQszQYAoGn9V6XhpelN7ru2AxybzqUtp6soPg`
 
 ## UGTs
 
