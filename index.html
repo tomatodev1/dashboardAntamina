@@ -440,24 +440,6 @@ button{outline:none}
       return (!a.semana_modelo||a.semana_modelo===semana) && (!a.vigente_hasta||a.vigente_hasta>=hoyISO);
     });
   }
-  function avisosSection(){
-    var lista=avisosVigentes();
-    if(!lista.length) return '';
-    return '<section role="note" aria-label="Alertas no incluidas en el modelo" style="margin-top:12px;background:var(--hi-soft);border:1px solid color-mix(in srgb,var(--hi) 35%,transparent);border-left:5px solid var(--hi);border-radius:10px;padding:14px 18px;color:var(--text)">'+
-      '<div style="font-size:14px;font-weight:800;color:var(--hi)">Alertas vigentes que el modelo no incluye</div>'+
-      '<div style="font-size:12.5px;font-weight:500;margin-top:3px">Las probabilidades de abajo no reflejan estos hechos. Téngalos en cuenta aunque el nivel de la UGT sea bajo.</div>'+
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 26px;margin-top:12px">'+
-      lista.map(function(a){
-        var url=/^https?:\/\//.test(a.fuente_url||'')?a.fuente_url:'';
-        return '<div style="font-size:12.5px;line-height:1.5">'+
-          '<div style="font-size:13px;font-weight:800">'+esc(a.titulo)+'</div>'+
-          '<div style="margin-top:3px">'+esc(a.texto)+'</div>'+
-          '<div style="margin-top:4px;color:var(--sub)"><strong>Por qué no está en el modelo:</strong> '+esc(a.motivo)+'</div>'+
-          '<div style="margin-top:4px;color:var(--sub)">Reportado el '+esc(fmtDayMonth(parseYMD(a.fecha),true))+(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Ver fuente</a>':'')+'</div>'+
-        '</div>';
-      }).join('')+'</div></section>';
-  }
-
   function mainChartSection(){
     var zonas=todasZonas();
     var rb=realBounds();
@@ -797,7 +779,7 @@ button{outline:none}
       html = shell(header()+
         '<div style="margin-top:24px;text-align:center;color:var(--muted);font-size:13px;padding:60px 0">Cargando datos del tablero…</div>');
     } else {
-      html = shell(header()+banner()+avisosSection()+mainChartSection()+kpiSection()+mapRankingDetail()+tableSection()+actoresSection()+sourcesSection()+footer());
+      html = shell(header()+banner()+mainChartSection()+kpiSection()+mapRankingDetail()+tableSection()+actoresSection()+sourcesSection()+footer());
     }
     root.innerHTML = html;
     wireMainChart();

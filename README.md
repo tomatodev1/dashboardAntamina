@@ -23,11 +23,11 @@ pero ya no es necesario: el script lee el paquete del modelo directamente.
 
 ## Avisos manuales
 
-`data/avisos.json` muestra arriba del tablero hechos que el modelo no incluye. Cada aviso se oculta solo:
+`data/avisos.json` guarda hechos que el modelo no incluye. Se ven en el detalle de la UGT (`ugt`) y en las próximas fechas críticas (`fecha_critica`). Cada aviso se oculta solo:
 - `semana_modelo`: se ve mientras el scoring siga en esa semana.
 - `vigente_hasta`: se ve hasta esa fecha.
 
-Opcionales: `ugt` lo muestra en el detalle de esa zona y `fecha_critica` lo agrega a las próximas fechas críticas. No cambian la probabilidad del modelo.
+No cambian la probabilidad del modelo.
 
 Revisarlo en cada actualización semanal.
 
