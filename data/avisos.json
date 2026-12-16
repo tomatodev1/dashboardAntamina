@@ -8,7 +8,10 @@
       "fuente_url": "https://www.facebook.com/VisionInformaHoy/posts/pfbid02zCpKf9J4vtbFKNC4L6eJVSR2NTpUnpZ2TPAU5Z2Eh85LFez8uzJpC7FmF6Sp61ubl",
       "semana_modelo": "2026-12-13",
       "ugt": "valle_fortaleza",
-      "evento": "Paro de transportistas en Cátac (15 dic), suspendido temporalmente; reunión el 18 dic."
+      "evento": "Paro de transportistas en Cátac (15 dic), suspendido temporalmente; reunión el 18 dic.",
+      "fecha_critica": "2026-12-18",
+      "criticidad": "ALTO",
+      "nota_calendario": "Fecha de la próxima reunión de la mesa técnica de diálogo."
     },
     {
       "titulo": "Llata, Huamalíes (asignado a UGT Huallanca): paro provincial de 72 horas anunciado",

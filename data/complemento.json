@@ -1,0 +1,175 @@
+{
+  "reclamos_desde": "2026-11-16",
+  "eventos": [
+    {
+      "fecha": "2026-11-16",
+      "ugt": "huarmey",
+      "evento": "La llegada del agua al río Huarmey trae alegría, pero también preocupación por los desbordes debido a defensas inconclusas. Los agricultores piden acciones urgentes.",
+      "tipo": "RECLAMO",
+      "severidad": "MEDIO",
+      "fuente_url": "https://www.facebook.com/reel/3131236687081959/"
+    },
+    {
+      "fecha": "2026-11-20",
+      "ugt": "huallanca",
+      "evento": "Llata (Huánuco): Frente de Defensa de Llata exige explicaciones a Antamina por compra de 1825 hectáreas en Colla Grande",
+      "tipo": "RECLAMO",
+      "severidad": "ALTO",
+      "fuente_url": "https://n9.cl/xjspec"
+    },
+    {
+      "fecha": "2026-11-22",
+      "ugt": "mina_san_marcos",
+      "evento": "Puesto de salud de Santa Cruz de Pichiu denuncia presunto incumplimiento de Antamina y exige respetar fondos para salud",
+      "tipo": "DENUNCIA",
+      "severidad": "ALTO",
+      "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0GrfDdh95GWzv37gsYaaUWiccLU93KB9f2ALVyzrmec7LB6YpNudzqJypn39HQ1gtl&id=61569927568975&__cft__[0]=AZi1gqMS_Q-tfsiFdIWipqKiY1RUjjSxdpHkHnWWFxM0p9dElQoz3lSNxwhM01JzUVRMR04zKAS9nIea4DME0mwghhOwL1TL9M1OdkaKDawAyG6q9okiMJm9ztm7YO2jfHimxrrB2Ln6&__tn__=%2CO%2CP-R"
+    },
+    {
+      "fecha": "2026-11-23",
+      "ugt": "mina_san_marcos",
+      "evento": "Cuestionan incorporación de 308 comuneros al padrón electoral de Huaripampa",
+      "tipo": "RECLAMO",
+      "severidad": "ALTO",
+      "fuente_url": "https://www.facebook.com/MtvNoticiasAncashPeru/posts/pfbid02tWSiVVK174LgwPhb8hGYUh9faDuWZ7VJB63NnMWEkqRSzoQQ1Ep3f2uzymxYWeXFl?__cft__[0]=AZixiHxmr9YTdNzYI7pNfhyyzqmu1s_yza5YXdSZx_TmsALGZzvwegBza6Eu-9DxfQbskRVR2NfMg5AiGntC0YLxoTC3j-Y85TaOuh_ektPTqVLhJa2Qpzt7jfScZJsN6Xg5kTtd02dBsz0xVA7bgEBwFLuz45I5&__tn__=%2CO%2CP-R"
+    },
+    {
+      "fecha": "2026-11-24",
+      "ugt": "mina_san_marcos",
+      "evento": "Cuestionan a Antamina por presunta contaminación e incumplimiento de compromisos sociales",
+      "tipo": "DENUNCIA",
+      "severidad": "ALTO",
+      "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02praPrK8E4sSvUbxzB76swKwbixgoYnDUQsaVzPeRWtX2agAWaYjyzBAavoFmk9drl&id=61569927568975"
+    },
+    {
+      "fecha": "2026-11-25",
+      "ugt": "huarmey",
+      "evento": "Pobladores exigen acelerar trabajos en el río Huarmey",
+      "tipo": "RECLAMO",
+      "severidad": "MEDIO",
+      "fuente_url": "https://www.facebook.com/reel/1155265866898453/?__cft__[0]=AZgsYDXy5rBApHyuTFRrHE6eFe6gMJtsNOcqehgw2Oo78DyFGMS1UyoY6Z2nzTEMSE5o2cFlzYR7rcyUfwmAS0UYKtBrbfm0IF9_qbe9ApUw0VxN-OGw1bWIVXnoVRST3JHHFpvLAc1BWV-zMYIs9rvLE5BCZrUp-vCGjhQB912cXPiVJF7UTb1-CIxaW2dZ2g-puApD6g&__tn__=%2CO%2CP-R"
+    },
+    {
+      "fecha": "2026-11-26",
+      "ugt": "huarmey",
+      "evento": "Ciudadanos solicitan intervención de autoridades y prensa por presunto conflicto de terrenos en Buena Villa",
+      "tipo": "DENUNCIA",
+      "severidad": "BAJO",
+      "fuente_url": "https://www.facebook.com/reel/1869340717407869/?__cft__[0]=AZhMQPNNI92CxwhpxBHRreeZJMKAvbdXfp7p4ar29iGFNFlQU3OuGlhOtOaQZJ6epBWDnvRFK9h_uepKYgF9lN1z67zfoHchMPqoSFgllCihifC_wY4670Wzs3kExJV81LVprbJ5rgGflDE1DlKpFQni2y-wY77L_Gnok2JOFFGaZW7wdhkebwU0dmQR-RD59T57PLg5yYQ&__tn__=%2CO%2CP-R"
+    },
+    {
+      "fecha": "2026-11-27",
+      "ugt": "huarmey",
+      "evento": "Vecinos de Santo Domingo se enfrentan a presuntos invasores",
+      "tipo": "CONFLICTO DE TERRENOS",
+      "severidad": "MEDIO",
+      "fuente_url": "https://www.facebook.com/reel/1463632903504367/"
+    },
+    {
+      "fecha": "2026-11-27",
+      "ugt": "huallanca",
+      "evento": "Llata (Huánuco): Frente de Defensa de Llata exige suspender compra de terrenos de Antamina",
+      "tipo": "RECLAMO",
+      "severidad": "ALTO",
+      "fuente_url": "https://www.facebook.com/radiollata92.3fm/posts/pfbid02idrgBqo32J999koLqx9jZGkckYFri8x4NnCogpAWcSDp7QiW8wpdqNguzkWEbsGNl"
+    },
+    {
+      "fecha": "2026-12-03",
+      "ugt": "huallanca",
+      "evento": "Llata (Huánuco): Huamalíes convoca paro de 72 horas contra Antamina y la PCM",
+      "tipo": "CONVOCATORIA A PARO",
+      "severidad": "ALTO",
+      "fuente_url": "https://ahora.com.pe/regional/huamalies-convoca-un-paro-de-72-horas"
+    },
+    {
+      "fecha": "2026-12-05",
+      "ugt": "huallanca",
+      "evento": "Denuncian daños materiales por la apertura de una trocha sin permiso en la Comunidad Campesina de Aquia",
+      "tipo": "DENUNCIA",
+      "severidad": "MEDIO",
+      "fuente_url": "https://www.facebook.com/reel/1532746032000179/"
+    },
+    {
+      "fecha": "2026-12-06",
+      "ugt": "huarmey",
+      "evento": "Agricultores del sector Tayca lanzan un llamado de emergencia tras la caída de un huaico que amenaza sus sembríos. Exigen intervención inmediata de las autoridades.",
+      "tipo": "RECLAMO",
+      "severidad": "MEDIO",
+      "fuente_url": "https://m.facebook.com/tv.radio.culebras.2025/posts/pfbid07HE3PdMLNVgiVf9BoZZQLM3GVLWg7kqCX7mJKy6nCaCq2b53MsfgcbZs29fE8w2Gl"
+    },
+    {
+      "fecha": "2026-12-08",
+      "ugt": "huarmey",
+      "evento": "Aumenta el caudal del río Huarmey mientras denuncian falta de trabajos de prevención",
+      "tipo": "DENUNCIA",
+      "severidad": "MEDIO",
+      "fuente_url": "https://www.facebook.com/share/v/1A1fVqecJR/"
+    },
+    {
+      "fecha": "2026-12-08",
+      "ugt": "huarmey",
+      "evento": "Familiares de trabajadores afectados por fuga de ácido nítrico en Huarmey piden su traslado urgente a Lima debido a la falta de atención especializada en el hospital local.",
+      "tipo": "RECLAMO",
+      "severidad": "MEDIO",
+      "fuente_url": "https://m.facebook.com/TV6Huarmey/posts/pfbid037tAupWM6GM62sXRfs1tAva1yQo86VnHkJzXLXcEQ46dbfCjjZkowL3w4rkVaLP2Wl"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ugt": "huarmey",
+      "evento": "Agricultores de Huamba Baja interceptan camión cargado de mangos y denuncian a dos compradores de Casma por presunta estafa.",
+      "tipo": "CONFLICTO",
+      "severidad": "MEDIO",
+      "fuente_url": "https://n9.cl/0v6k47"
+    },
+    {
+      "fecha": "2026-12-14",
+      "ugt": "huallanca",
+      "evento": "Llata (Huánuco): La población de Huamalíes ratifica un paro de 72 horas por la falta de avance en el asfaltado de la carretera Antamina – Llata – Tingo Chico.",
+      "tipo": "CONVOCATORIA A PARO",
+      "severidad": "ALTO",
+      "fuente_url": "https://m.facebook.com/radiollata92.3fm/posts/pfbid0teRqeraRyY413WftucA2H12S1jkPm95WMHMuSjkh5FMCap6SY1kjxU5j1n9A5LvBl"
+    },
+    {
+      "fecha": "2026-12-15",
+      "ugt": "valle_fortaleza",
+      "evento": "Cátac: Transportistas de carga pesada de Áncash exigen una mesa técnica y han restringido el paso de tráileres en la zona.",
+      "tipo": "PARO",
+      "severidad": "ALTO",
+      "fuente_url": "https://m.facebook.com/Noticias1160/posts/pfbid0KCCiBVbWQEVTyqvGsVbj1AZGMvHRkrsZGD1T2aLrBWRWQN1x367U3RmyxSU1YoBnl"
+    }
+  ],
+  "actores": [
+    {
+      "nombre": "Betto Barrionuevo",
+      "cargo_o_rol": "Virtual gobernador regional de Áncash (segunda vuelta, dic. 2026)",
+      "distrito_o_zona": "Áncash",
+      "n_apariciones": 3,
+      "ultima_mencion": "2026-12-07",
+      "contexto_resumen": "Celebran triunfo de Betto Barrionuevo como virtual gobernador regional de Áncash"
+    },
+    {
+      "nombre": "Freddy Solórzano",
+      "cargo_o_rol": "Encabeza la transferencia municipal 2027-2030",
+      "distrito_o_zona": "San Marcos",
+      "n_apariciones": 1,
+      "ultima_mencion": "2026-11-13",
+      "contexto_resumen": "Freddy Solórzano inicia transferencia municipal en San Marcos para el periodo 2027-2030"
+    },
+    {
+      "nombre": "Alfonso Macario Solórzano Espíritu",
+      "cargo_o_rol": "Vocero en el paro de transportistas de carga pesada",
+      "distrito_o_zona": "Cátac",
+      "n_apariciones": 1,
+      "ultima_mencion": "2026-12-15",
+      "contexto_resumen": "Transportistas restringen ingreso de materiales de construcción durante paro de 48 horas en Cátac. Alfonso Macario Solórzano Espíritu advierte posible radicalización de protestas."
+    },
+    {
+      "nombre": "Frente de Defensa de Llata",
+      "cargo_o_rol": "Organización convocante del paro de 72 horas (feb. 2027)",
+      "distrito_o_zona": "Llata, Huamalíes (Huánuco)",
+      "n_apariciones": 5,
+      "ultima_mencion": "2026-12-15",
+      "contexto_resumen": "Frente de Defensa de Llata conforma Comité de Lucha para paro provincial del 24 al 26 de febrero de 2027, exigiendo expediente vial Antamina–Llata–Tingo Chico."
+    }
+  ]
+}

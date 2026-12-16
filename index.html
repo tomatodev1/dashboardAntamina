@@ -82,8 +82,32 @@ button{outline:none}
       return ms>=desdeMs && ms<=hastaMs;
     });
   }
+  // Eventos de data/complemento.json: reclamos, denuncias y convocatorias. El
+  // modelo no los usa y no se cuentan como protesta.
+  function reclamosZona(ugtId){
+    var semana=state.data.meta&&state.data.meta.semana_mas_reciente;
+    if(!semana) return 0;
+    var hoyMs=parseYMD(semana);
+    return eventosZonaEnRango(ugtId,hoyMs-28*DAY_MS,hoyMs).filter(function(e){return e.complemento;}).length;
+  }
+  // Suma el complemento a los datos cargados, sin duplicar por fuente_url/nombre.
+  function aplicarComplemento(){
+    var d=state.data, c=state.complemento;
+    if(!d||!c||d._conComplemento) return;
+    d._conComplemento=true;
+    var urls={}, nombres={};
+    d.eventos_historicos=(d.eventos_historicos||[]);
+    d.actores_criticos=(d.actores_criticos||[]);
+    d.eventos_historicos.forEach(function(e){ if(e.fuente_url) urls[e.fuente_url]=1; });
+    d.actores_criticos.forEach(function(a){ nombres[a.nombre]=1; });
+    (c.eventos||[]).forEach(function(e){ if(!urls[e.fuente_url]){ e.complemento=true; d.eventos_historicos.push(e); } });
+    (c.actores||[]).forEach(function(a){ if(!nombres[a.nombre]) d.actores_criticos.push(a); });
+    d.eventos_historicos.sort(function(a,b){ return a.fecha<b.fecha?1:a.fecha>b.fecha?-1:0; });
+    d.actores_criticos.sort(function(a,b){ return (a.ultima_mencion||'')<(b.ultima_mencion||'')?1:(a.ultima_mencion||'')>(b.ultima_mencion||'')?-1:0; });
+  }
   function ultimoEventoZona(ugtId){
-    var evs=(state.data.eventos_historicos||[]).filter(function(e){return e.ugt===ugtId && e.fecha;});
+    var hasta=(state.data.meta&&state.data.meta.semana_mas_reciente)||'9999';
+    var evs=(state.data.eventos_historicos||[]).filter(function(e){return e.ugt===ugtId && e.fecha && e.fecha<=hasta;});
     evs.sort(function(a,b){return a.fecha<b.fecha?1:-1;});
     return evs[0]||null;
   }
@@ -108,7 +132,7 @@ button{outline:none}
     if(ultimo){
       var dias=Math.round((hoyMs-parseYMD(ultimo.fecha))/DAY_MS);
       if(dias>=0 && dias<=14){
-        clausulas.push('el reporte más reciente ("'+ultimo.evento+'") fue hace '+(dias===0?'hoy':dias===1?'1 día':dias+' días'));
+        clausulas.push('el reporte más reciente ("'+ultimo.evento+'") fue '+(dias===0?'el último día de la semana activa':dias===1?'1 día antes del cierre de la semana activa':dias+' días antes del cierre de la semana activa'));
       }
     }
 
@@ -125,7 +149,7 @@ button{outline:none}
     }
 
     if(!clausulas.length) return null;
-    return 'En '+zonaLabel(z)+' tenemos '+fmtPct(z.prob_actual)+' de probabilidad de conflicto social en los próximos 30 días, debido a que '+clausulas.slice(0,2).join('; además, ')+'.';
+    return 'En '+zonaLabel(z)+' tenemos '+fmtPct(z.prob_actual)+' de probabilidad de conflicto social en los próximos 30 días. Como contexto, '+clausulas.slice(0,2).join('; además, ')+'.';
   }
   var DAY_MS = 86400000;
   var HORIZON_DAYS = 30; // prob en serie_tiempo ya es P(protesta <= 30 dias) desde el cierre de esa semana
@@ -168,7 +192,8 @@ button{outline:none}
     avisosVigentes().forEach(function(a){
       if(!a.fecha_critica) return;
       var dias=Math.round((parseYMD(a.fecha_critica)-parseYMD(hoyLocalISO()))/DAY_MS);
-      list.push({evento:a.evento||a.titulo, criticidad:a.criticidad, fecha:a.fecha_critica, dias_restantes:dias>=0?dias:null,
+      if(dias<0) return;
+      list.push({evento:a.evento||a.titulo, criticidad:a.criticidad, fecha:a.fecha_critica, dias_restantes:dias,
         evidencia_historica:a.nota_calendario, fuente_url:a.fuente_url, ugts:a.ugt?[a.ugt]:[]});
     });
     list.sort(function(a,b){ return (a.fecha||a.fecha_periodo||'')<(b.fecha||b.fecha_periodo||'')?-1:1; });
@@ -504,10 +529,11 @@ button{outline:none}
       return s+(hoyMsKpi!=null?eventosZonaEnRango(z.ugt,hoyMsKpi-28*DAY_MS,hoyMsKpi).length:0);
     },0);
 
+    var reclamos4w=zonas.reduce(function(n,z){ return n+reclamosZona(z.ugt); },0);
     var kpis=[
       {label:'Nivel más alto (30 días)',value: maxZona?esc(maxZona.nivel_riesgo||'—'):'—', sub: maxZona?(esc(zonaLabel(maxZona))+' · '+fmtPct(maxZona.prob_actual)):'Sin datos aún', color: maxZona?levelColor(maxZona.nivel_riesgo):'var(--hi)'},
       {label:'Zonas en alerta (30 días)',value: zonas.length?(enAlerta.length+' / '+zonas.length):'—', sub: enAlerta.length?enAlerta.map(zonaLabel).join(', '):'Ninguna en este momento', color:'var(--hi)'},
-      {label:'Eventos últimas 4 semanas',value: ''+eventos4w, sub:'Suma de las '+zonas.length+' zonas', color:'var(--accent)'}
+      {label:'Protestas últimas 4 semanas',value: ''+eventos4w, sub:'Además, '+reclamos4w+' reclamos, denuncias y convocatorias', color:'var(--accent)'}
     ];
     return '<section style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px">'+
       kpis.map(function(k){
@@ -567,7 +593,7 @@ button{outline:none}
       var mini = [
         {k:'Probabilidad (30 días)',v:fmtPct(z.prob_actual),color:levelColor(z.nivel_riesgo)},
         {k:'Cambio vs. sem. anterior',v: z.tendencia_delta==null?'—':((z.tendencia_delta>=0?'↑ +':'↓ ')+Math.round(z.tendencia_delta*100)+' pts'),color:'var(--text)'},
-        {k:'Eventos (4 sem.)',v:''+(eventos4w==null?'—':eventos4w),color:'var(--text)'},
+        {k:'Protestas / reclamos (4 sem.)',v:(eventos4w==null?'—':eventos4w)+' / '+reclamosZona(z.ugt),color:'var(--text)'},
         {k:'Días s/ última protesta',v:''+(diasUltima==null?'—':diasUltima),color:'var(--text)'}
       ];
       var miniHtml=mini.map(function(m){
@@ -691,15 +717,16 @@ button{outline:none}
         '<td style="padding:11px 16px;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap">'+e.fecha+'</td>'+
         '<td style="padding:11px 12px"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap"><span style="width:9px;height:9px;border-radius:3px;background:'+zonaColor(e.ugt)+';flex:none"></span>'+esc(zonaTxt)+'</span></td>'+
         '<td style="padding:11px 12px;color:var(--text);font-weight:500">'+esc(e.evento||'—')+'</td>'+
+        '<td style="padding:11px 12px;font-size:11px;font-weight:700;color:var(--sub)">'+esc(e.tipo||'—')+'</td>'+
         '<td style="padding:11px 12px;text-align:center">'+sevBadge+'</td>'+
-        '<td style="padding:11px 16px;text-align:center">'+(e.fuente_url?('<a href="'+esc(e.fuente_url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;text-decoration:none">Ver fuente ↗</a>'):'—')+'</td>'+
+        '<td style="padding:11px 16px;text-align:center">'+(e.fuente_url?('<a href="'+esc(e.fuente_url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;text-decoration:none;white-space:nowrap">Ver fuente ↗</a>'):'—')+'</td>'+
       '</tr>';
     }).join('');
 
     return '<section style="margin-top:16px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">'+
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 12px;flex-wrap:wrap">'+
         '<div><div style="font-size:15px;font-weight:800">Historial de eventos de protesta y conflicto social</div>'+
-        '<div style="font-size:11.5px;color:var(--sub);margin-top:2px">'+rows.length+' eventos'+(sel?' en '+esc(zonaLabel(selZona)):' registrados')+rangoTxt+' · fuente verificable por evento</div></div>'+
+        '<div style="font-size:11.5px;color:var(--sub);margin-top:2px">'+rows.length+' eventos'+(sel?' en '+esc(zonaLabel(selZona)):' registrados')+rangoTxt+(state.complemento&&state.complemento.reclamos_desde?' · reclamos, denuncias y convocatorias: solo desde el '+fmtDayMonth(parseYMD(state.complemento.reclamos_desde),true):'')+'</div></div>'+
         clearBtn+
       '</div>'+
       '<div style="overflow-x:auto;overflow-y:auto;max-height:560px">'+
@@ -709,6 +736,7 @@ button{outline:none}
           '<th style="text-align:left;padding:10px 16px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">Fecha</th>'+
           '<th style="text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">UGT</th>'+
           '<th style="text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">Evento</th>'+
+          '<th style="text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">Tipo</th>'+
           '<th style="text-align:center;padding:10px 12px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">Severidad</th>'+
           '<th style="text-align:center;padding:10px 16px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel2)">Fuente</th>'+
         '</tr></thead><tbody>'+body+'</tbody></table>'
@@ -850,8 +878,14 @@ button{outline:none}
 
   fetch('./data/data.json?v='+Date.now(), {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(data){ state.data=data; render(); })
+    .then(function(data){ state.data=data; aplicarComplemento(); render(); })
     .catch(function(err){ state.loadError=err; render(); });
+
+  // Opcional, igual que los avisos: noticias y actores que el export del modelo no trae.
+  fetch('./data/complemento.json?v='+Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(c){ state.complemento=c; aplicarComplemento(); render(); })
+    .catch(function(err){ console.warn('complemento.json no disponible',err); });
 
   // Opcional: si falta o falla, el tablero funciona igual, sin avisos.
   fetch('./data/avisos.json?v='+Date.now(), {cache:'no-store'})

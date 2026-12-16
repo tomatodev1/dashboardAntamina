@@ -31,6 +31,12 @@ Opcionales: `ugt` lo muestra en el detalle de esa zona y `fecha_critica` lo agre
 
 Revisarlo en cada actualización semanal.
 
+## Complemento de noticias
+
+`data/complemento.json` agrega a la tabla de eventos y a los actores noticias que el modelo no usa: reclamos, denuncias, convocatorias.
+Se seleccionan a mano desde `FRM01_Formulario_informacion`. No se cuentan como protestas ni cambian la probabilidad.
+Los eventos de Llata (Huánuco) se muestran en Huallanca.
+
 ## Configuración
 
 - **Modelo:** v2 (reentrenado 2026-12-16) · Logistic Regression · horizonte 30 días · `y_30`
