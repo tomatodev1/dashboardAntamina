@@ -5,7 +5,7 @@ Dashboard estático de alertas tempranas de conflicto social para las 4 UGTs de 
 ## Arquitectura
 
 ```
-repo ML (c:\proyectos\ML alertas) → export_dashboard/ (CSV + modelo_meta.json)
+repo ML (c:\proyectos\ML alertas) → export_dashboard/ (CSV + modelo_meta.json)pp
       → scripts/export_sheet_antamina.py --desde-carpeta → data/data.json → index.html
 ```
 
