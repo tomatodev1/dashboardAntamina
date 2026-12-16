@@ -27,6 +27,8 @@ pero ya no es necesario: el script lee el paquete del modelo directamente.
 - `semana_modelo`: se ve mientras el scoring siga en esa semana.
 - `vigente_hasta`: se ve hasta esa fecha.
 
+Opcionales: `ugt` lo muestra en el detalle de esa zona y `fecha_critica` lo agrega a las próximas fechas críticas. No cambian la probabilidad del modelo.
+
 Revisarlo en cada actualización semanal.
 
 ## Configuración

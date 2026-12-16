@@ -134,14 +134,6 @@ button{outline:none}
   var MES_NOMBRES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function fmtDayMonth(ms,withYear){ var d=new Date(ms); return d.getUTCDate()+' '+MES_NOMBRES[d.getUTCMonth()]+(withYear?(' '+d.getUTCFullYear()):''); }
   function fmtDayMonthPadded(ms){ var d=new Date(ms); function p2(n){return n<10?'0'+n:''+n;} return p2(d.getUTCDate())+' '+MES_NOMBRES[d.getUTCMonth()]; }
-  function smoothSeries(pts,window){
-    var half=Math.floor(window/2);
-    return pts.map(function(p,i){
-      var lo=Math.max(0,i-half), hi=Math.min(pts.length-1,i+half), sum=0,count=0;
-      for(var j=lo;j<=hi;j++){ sum+=pts[j].probDisplay; count++; }
-      return {ms:p.ms, prob:p.prob, probDisplay:sum/count};
-    });
-  }
   function keyOfMonth(ms){ var d=new Date(ms); return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1<10?'0':'')+(d.getUTCMonth()+1); }
   function monthLabel(key){ var p=key.split('-'); return MES_NOMBRES[+p[1]-1]+' '+p[0]; }
   function shiftMonth(key,n){ var p=key.split('-'); var y=+p[0], m=+p[1]-1+n; while(m<0){m+=12;y--;} while(m>11){m-=12;y++;} return y+'-'+(m+1<10?'0':'')+(m+1); }
@@ -172,6 +164,13 @@ button{outline:none}
   }
   function proximasFechasCriticas(){
     var list=(state.data.calendario_fechas_criticas||[]).slice();
+    // avisos manuales con fecha anunciada (`fecha_critica`)
+    avisosVigentes().forEach(function(a){
+      if(!a.fecha_critica) return;
+      var dias=Math.round((parseYMD(a.fecha_critica)-parseYMD(hoyLocalISO()))/DAY_MS);
+      list.push({evento:a.evento||a.titulo, criticidad:a.criticidad, fecha:a.fecha_critica, dias_restantes:dias>=0?dias:null,
+        evidencia_historica:a.nota_calendario, fuente_url:a.fuente_url, ugts:a.ugt?[a.ugt]:[]});
+    });
     list.sort(function(a,b){ return (a.fecha||a.fecha_periodo||'')<(b.fecha||b.fecha_periodo||'')?-1:1; });
     return list;
   }
@@ -229,7 +228,7 @@ button{outline:none}
     var disp=displaySeries(state.gran);
     var byZona={};
     zonas.forEach(function(z){
-      byZona[z.ugt]=(disp[z.ugt]||[]).map(function(p){return {ms:parseYMD(p.semana),prob:p.prob,probDisplay:(p.prob_suavizado!=null?p.prob_suavizado:p.prob)};}).filter(function(p){return p.ms>=fromMs&&p.ms<=toEndMs;});
+      byZona[z.ugt]=(disp[z.ugt]||[]).map(function(p){return {ms:parseYMD(p.semana),prob:p.prob,probDisplay:p.prob};}).filter(function(p){return p.ms>=fromMs&&p.ms<=toEndMs;});
     });
     var allMs=[]; zonas.forEach(function(z){ byZona[z.ugt].forEach(function(p){allMs.push(p.ms);}); });
     return {byZona:byZona, zonas:zonas, allMs:allMs, minMs:fromMs, maxMs:toEndMs,
@@ -244,8 +243,9 @@ button{outline:none}
     if(!dom){
       return '<div style="padding:40px 0;text-align:center;color:var(--muted);font-size:12.5px">Aún no hay puntos en la serie de tiempo. Se irán acumulando semana a semana conforme corra el modelo.</div>';
     }
-    var byZona={};
-    Object.keys(dom.byZona).forEach(function(k){ byZona[k]=smoothSeries(smoothSeries(smoothSeries(dom.byZona[k],5),5),5); });
+    // Se dibujan los valores reales del modelo, sin suavizar: la linea, el tooltip
+    // y las tarjetas muestran siempre el mismo numero.
+    var byZona=dom.byZona;
     var zonas=dom.zonas, minMs=dom.minMs, maxMs=dom.maxMs, trueMaxMs=dom.trueMaxMs, horizonEndMs=dom.horizonEndMs;
     function X(ms){ return padL+(maxMs===minMs?0:(ms-minMs)/(maxMs-minMs))*W; }
     function Y(v){return padT+(1-v)*H;}
@@ -280,17 +280,9 @@ button{outline:none}
           var segEndMs=Math.min(lastMs+HORIZON_DAYS*DAY_MS, maxMs);
           if(segEndMs>lastMs){
             var lastCoord=coords.length?coords[coords.length-1]:null;
-            var x1=lastCoord?lastCoord[0]:X(lastMs), x2e=X(segEndMs), y1=lastCoord?lastCoord[1]:Y(lastRaw.prob_suavizado!=null?lastRaw.prob_suavizado:lastRaw.prob);
-            // curva de transicion: continua suavemente el movimiento real hasta
-            // aplanarse en el valor del pronostico -- mismo valor final que una
-            // linea recta, solo que sin el "codo" visual al entrar en la zona
-            // de pronostico. El pronostico sigue siendo un valor plano, no una
-            // tendencia inventada.
-            var prevCoord=coords.length>1?coords[coords.length-2]:null;
-            var tangentY=prevCoord?(y1-prevCoord[1]):0;
-            var c1x=x1+(x2e-x1)*0.35, c1y=y1+tangentY*0.25;
-            var c2x=x1+(x2e-x1)*0.7, c2y=y1;
-            svg+='<path d="M'+x1+' '+y1+' C'+c1x+' '+c1y+','+c2x+' '+c2y+','+x2e+' '+y1+'" fill="none" style="stroke:'+zonaColor(z.ugt)+'" stroke-width="2.2" stroke-dasharray="2 4" stroke-linecap="round" opacity=".8"></path>';
+            var x1=lastCoord?lastCoord[0]:X(lastMs), x2e=X(segEndMs), y1=lastCoord?lastCoord[1]:Y(lastRaw.prob);
+            // tramo plano: el modelo mantiene el mismo valor durante toda la ventana.
+            svg+='<path d="M'+x1+' '+y1+' L'+x2e+' '+y1+'" fill="none" style="stroke:'+zonaColor(z.ugt)+'" stroke-width="2.2" stroke-dasharray="2 4" stroke-linecap="round" opacity=".8"></path>';
             svg+='<circle cx="'+x2e+'" cy="'+y1+'" r="3.6" fill="'+zonaColor(z.ugt)+'" stroke="var(--panel)" stroke-width="1.4" opacity=".8"></circle>';
             // marca la fecha critica sobre el tramo de pronostico si cae dentro de esta ventana
             var pf=z.proxima_fecha_critica;
@@ -416,12 +408,15 @@ button{outline:none}
   // Avisos manuales (data/avisos.json): hechos que el modelo no incorpora.
   // Un aviso se oculta solo al pasar `vigente_hasta`, o cuando el scoring avanza
   // a una semana distinta de `semana_modelo`.
-  function avisosSection(){
-    var semana=state.data.meta&&state.data.meta.semana_mas_reciente;
-    var hoy=new Date(), hoyISO=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
-    var lista=(state.avisos||[]).filter(function(a){
+  function hoyLocalISO(){ var h=new Date(); return h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2)+'-'+('0'+h.getDate()).slice(-2); }
+  function avisosVigentes(){
+    var semana=state.data.meta&&state.data.meta.semana_mas_reciente, hoyISO=hoyLocalISO();
+    return (state.avisos||[]).filter(function(a){
       return (!a.semana_modelo||a.semana_modelo===semana) && (!a.vigente_hasta||a.vigente_hasta>=hoyISO);
     });
+  }
+  function avisosSection(){
+    var lista=avisosVigentes();
     if(!lista.length) return '';
     return '<section role="note" aria-label="Alertas no incluidas en el modelo" style="margin-top:12px;background:var(--hi-soft);border:1px solid color-mix(in srgb,var(--hi) 35%,transparent);border-left:5px solid var(--hi);border-radius:10px;padding:14px 18px;color:var(--text)">'+
       '<div style="font-size:14px;font-weight:800;color:var(--hi)">Alertas vigentes que el modelo no incluye</div>'+
@@ -586,13 +581,16 @@ button{outline:none}
       var alertaElectoralHtml=z.alerta_electoral?(
         '<div style="font-size:11px;color:#8b5cf6;margin-top:6px"><strong>Alerta electoral:</strong> <span style="color:var(--text)">'+esc(z.alerta_electoral.accion_recomendada||'')+'</span></div>'
       ):'';
+      var avisosHtml=avisosVigentes().filter(function(a){return a.ugt===z.ugt;}).map(function(a){
+        return '<div style="font-size:11.5px;line-height:1.45;margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--hi-soft);border-left:3px solid var(--hi);color:var(--text)"><strong style="color:var(--hi)">Alerta fuera del modelo:</strong> '+esc(a.evento||a.titulo)+'</div>';
+      }).join('');
       return '<div data-action="select-zone" data-zone="'+z.ugt+'" style="cursor:pointer;padding:12px;border-radius:12px;border:1.5px solid '+(isSel?'color-mix(in srgb,var(--accent) 45%,transparent)':'var(--border)')+';background:'+(isSel?'var(--accent-soft)':'var(--panel2)')+(i>0?';margin-top:10px':'')+'">'+
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
           '<span style="display:flex;align-items:center;gap:7px;min-width:0;font-weight:800;font-size:13px;color:var(--text)"><span style="width:9px;height:9px;border-radius:3px;background:'+zonaColor(z.ugt)+';flex:none"></span>'+esc(zonaLabel(z))+'</span>'+
           levelBadge+
         '</div>'+
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px">'+miniHtml+'</div>'+
-        explicacionHtml+alertaElectoralHtml+
+        explicacionHtml+alertaElectoralHtml+avisosHtml+
       '</div>';
     }).join('');
 
@@ -644,7 +642,7 @@ button{outline:none}
           '<div style="font-size:14.5px;font-weight:800">Próximas fechas críticas</div>'+
           '<span style="cursor:help;color:var(--muted);font-size:11px;font-weight:800;border:1px solid var(--border);border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;flex:none" title="Solo se muestran fechas con respaldo histórico o de recurrencia anual confirmada para las UGTs de Antamina. Festividades sin evidencia directa quedan fuera de esta lista aunque estén en el calendario.">?</span>'+
         '</div>'+
-        '<div style="font-size:11px;color:var(--sub);margin-top:2px;margin-bottom:4px">'+proximas.length+' fechas con evidencia histórica, próximos 12 meses</div>'+
+        '<div style="font-size:11px;color:var(--sub);margin-top:2px;margin-bottom:4px">'+proximas.length+' fechas con evidencia histórica o ya anunciadas, próximos 12 meses</div>'+
         '<div style="overflow-y:auto;max-height:460px">'+proximasHtml+'</div>'+
       '</div>'+
     '</section>';
