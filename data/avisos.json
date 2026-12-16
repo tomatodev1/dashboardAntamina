@@ -1,0 +1,20 @@
+{
+  "avisos": [
+    {
+      "titulo": "Cátac (UGT Valle Fortaleza): paro de transportistas de carga pesada",
+      "fecha": "2026-12-15",
+      "texto": "Iniciaron un paro de 48 horas con restricción al paso de camiones. Lo suspendieron temporalmente el mismo día tras instalar una mesa técnica; la próxima reunión es el 18 de diciembre.",
+      "motivo": "Ocurrió después del corte de datos (12 de diciembre).",
+      "fuente_url": "https://www.facebook.com/VisionInformaHoy/posts/pfbid02zCpKf9J4vtbFKNC4L6eJVSR2NTpUnpZ2TPAU5Z2Eh85LFez8uzJpC7FmF6Sp61ubl",
+      "semana_modelo": "2026-12-13"
+    },
+    {
+      "titulo": "Huamalíes (Huánuco): paro provincial de 72 horas anunciado",
+      "fecha": "2026-12-15",
+      "texto": "Convocado del 24 al 26 de febrero de 2027 para exigir el expediente técnico de la carretera Antamina–Llata–Tingo Chico. Las primeras convocatorias lo dirigían contra Antamina y la PCM.",
+      "motivo": "Llata está fuera de los distritos que cubre el modelo.",
+      "fuente_url": "https://www.facebook.com/reel/1025495790618028",
+      "vigente_hasta": "2027-02-26"
+    }
+  ]
+}

@@ -1,22 +1,22 @@
 {
   "meta": {
-    "generado_en": "2026-11-18T16:31:22Z",
-    "fuente": "paquete local export_dashboard (modelo 2026-11-18)",
+    "generado_en": "2026-12-16T13:09:52Z",
+    "fuente": "paquete local export_dashboard (modelo 2026-12-16)",
     "sheet_id": null,
     "modelo": "logistic_regression",
-    "version_modelo": "2026-11-18",
+    "version_modelo": "2026-12-16",
     "horizonte_dias": 30,
     "umbral_alto": 0.8,
     "umbral_medio": 0.63,
     "n_niveles": 3,
-    "semana_mas_reciente": "2026-11-15",
+    "semana_mas_reciente": "2026-12-13",
     "metricas_oof": {
-      "auc": 0.6414,
-      "brier": 0.2316,
-      "pr_auc": 0.767
+      "auc": 0.6459,
+      "brier": 0.2334,
+      "pr_auc": 0.7568
     },
-    "entrenado_hasta": "2026-10-11",
-    "actores_criticos_actualizado": "2026-11-18"
+    "entrenado_hasta": "2026-11-08",
+    "actores_criticos_actualizado": "2026-12-16"
   },
   "zonas": [
     {
@@ -25,95 +25,73 @@
       "provincia": "Huari, Áncash",
       "color": "#5b9cf6",
       "mapa_x": 59.4,
-      "mapa_y": 19,
-      "prob_actual": 0.8418,
-      "nivel_riesgo": "ALTO",
-      "semana": "2026-11-15",
-      "tendencia_delta": 0.0711,
+      "mapa_y": 19.0,
+      "prob_actual": 0.4475,
+      "nivel_riesgo": "BAJO",
+      "semana": "2026-12-13",
+      "tendencia_delta": -0.1672,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 31,
+      "dias_desde_ultima_protesta": 59,
       "racha_semanas_protesta": 0,
-      "rep_antamina_neg_4w": 1,
-      "rep_compromiso_4w": 0,
+      "rep_antamina_neg_4w": 0.0,
+      "rep_compromiso_4w": 0.0,
       "proxima_fecha_critica": {
-        "evento": "Segunda vuelta regional (2 fórmulas más votadas)",
-        "tipo": "electoral",
-        "criticidad": "MEDIO-ALTO",
-        "fecha": "2026-12-06",
-        "evidencia_historica": "El riesgo depende de detonantes y margen entre finalistas. Estado: Oficial. Detonantes: Polarización entre finalistas, cuestionamiento de alianzas o fraude",
-        "fuente_url": "https://elperuano.pe/noticia/306580-jne-oficializa-el-6-de-diciembre-como-fecha-de-la-segunda-vuelta-regional"
+        "evento": "Reclamos por carretera Antamina-Llata-Tingo Chico con desplazamiento hacia Yanacancha",
+        "tipo": "PARO / PLANTÓN / BLOQUEO",
+        "criticidad": "ALTO",
+        "fecha": "2027-09-25",
+        "evidencia_historica": "El 30-31 de octubre de 2022 pobladores realizaron paro y protesta en el campamento Yanacancha. En septiembre de 2023 nuevamente llegaron hasta instalaciones de Antamina y se produjeron enfrentamientos con la PNP por la misma carretera.",
+        "fuente_url": "https://ahora.com.pe/pobladores-de-huamalies-acataron-paro-preventivo-contra-minera-antamina/"
       },
-      "alerta_electoral": {
-        "fase": "Nueva campaña y jornada",
-        "periodo": "11 noviembre–6 diciembre 2026",
-        "riesgo": "Medio-alto",
-        "accion_recomendada": "Reactivar protocolo electoral completo y monitorear traslado de delegaciones"
-      }
+      "alerta_electoral": null
     },
     {
       "ugt": "huallanca",
       "label": "Huallanca",
       "provincia": "Bolognesi, Áncash",
       "color": "#a78bfa",
-      "mapa_x": 68,
+      "mapa_x": 68.0,
       "mapa_y": 54.5,
-      "prob_actual": 0.5153,
+      "prob_actual": 0.1411,
       "nivel_riesgo": "BAJO",
-      "semana": "2026-11-15",
-      "tendencia_delta": 0.2213,
+      "semana": "2026-12-13",
+      "tendencia_delta": -0.1142,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 112,
+      "dias_desde_ultima_protesta": 140,
       "racha_semanas_protesta": 0,
-      "rep_antamina_neg_4w": 0,
-      "rep_compromiso_4w": 0,
-      "proxima_fecha_critica": {
-        "evento": "Segunda vuelta regional (2 fórmulas más votadas)",
-        "tipo": "electoral",
-        "criticidad": "MEDIO-ALTO",
-        "fecha": "2026-12-06",
-        "evidencia_historica": "El riesgo depende de detonantes y margen entre finalistas. Estado: Oficial. Detonantes: Polarización entre finalistas, cuestionamiento de alianzas o fraude",
-        "fuente_url": "https://elperuano.pe/noticia/306580-jne-oficializa-el-6-de-diciembre-como-fecha-de-la-segunda-vuelta-regional"
-      },
-      "alerta_electoral": {
-        "fase": "Nueva campaña y jornada",
-        "periodo": "11 noviembre–6 diciembre 2026",
-        "riesgo": "Medio-alto",
-        "accion_recomendada": "Reactivar protocolo electoral completo y monitorear traslado de delegaciones"
-      }
+      "rep_antamina_neg_4w": 0.0,
+      "rep_compromiso_4w": 0.0,
+      "proxima_fecha_critica": null,
+      "alerta_electoral": null
     },
     {
       "ugt": "huarmey",
       "label": "Huarmey",
       "provincia": "Huarmey, Áncash",
       "color": "#f87171",
-      "mapa_x": 23,
+      "mapa_x": 23.0,
       "mapa_y": 65.2,
-      "prob_actual": 0.9594,
-      "nivel_riesgo": "ALTO",
-      "semana": "2026-11-15",
-      "tendencia_delta": 0.076,
-      "n_eventos_1w": 1,
-      "n_eventos_4w": 7,
-      "dias_desde_ultima_protesta": 0,
-      "racha_semanas_protesta": 4,
-      "rep_antamina_neg_4w": 4,
-      "rep_compromiso_4w": 0,
+      "prob_actual": 0.5627,
+      "nivel_riesgo": "BAJO",
+      "semana": "2026-12-13",
+      "tendencia_delta": -0.1269,
+      "n_eventos_1w": 0,
+      "n_eventos_4w": 0,
+      "dias_desde_ultima_protesta": 28,
+      "racha_semanas_protesta": 0,
+      "rep_antamina_neg_4w": 0.0,
+      "rep_compromiso_4w": 0.0,
       "proxima_fecha_critica": {
-        "evento": "Segunda vuelta regional (2 fórmulas más votadas)",
-        "tipo": "electoral",
-        "criticidad": "MEDIO-ALTO",
-        "fecha": "2026-12-06",
-        "evidencia_historica": "El riesgo depende de detonantes y margen entre finalistas. Estado: Oficial. Detonantes: Polarización entre finalistas, cuestionamiento de alianzas o fraude",
-        "fuente_url": "https://elperuano.pe/noticia/306580-jne-oficializa-el-6-de-diciembre-como-fecha-de-la-segunda-vuelta-regional"
+        "evento": "Movilizaciones por contaminación con metales pesados y arsénico en Puerto Huarmey",
+        "tipo": "PROTESTA SOCIOAMBIENTAL",
+        "criticidad": "ALTO",
+        "fecha": "2027-11-01",
+        "evidencia_historica": "En noviembre de 2023 más de 200 pobladores marcharon exigiendo emergencia sanitaria y señalando presunta relación con Antamina. Entre enero y febrero de 2024 se realizaron nuevas jornadas de protesta por la misma problemática. El conflicto continuó activo institucionalmente durante 2024 y 2025.",
+        "fuente_url": "https://rpp.pe/peru/ancash/ancash-exigen-declaratoria-de-emergencia-sanitaria-por-casos-de-personas-contaminadas-con-arsenico-noticia-1517380"
       },
-      "alerta_electoral": {
-        "fase": "Nueva campaña y jornada",
-        "periodo": "11 noviembre–6 diciembre 2026",
-        "riesgo": "Medio-alto",
-        "accion_recomendada": "Reactivar protocolo electoral completo y monitorear traslado de delegaciones"
-      }
+      "alerta_electoral": null
     },
     {
       "ugt": "valle_fortaleza",
@@ -122,30 +100,18 @@
       "color": "#34d399",
       "mapa_x": 50.2,
       "mapa_y": 50.4,
-      "prob_actual": 0.6441,
-      "nivel_riesgo": "MEDIO",
-      "semana": "2026-11-15",
-      "tendencia_delta": 0.15,
+      "prob_actual": 0.2184,
+      "nivel_riesgo": "BAJO",
+      "semana": "2026-12-13",
+      "tendencia_delta": -0.1499,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 44,
+      "dias_desde_ultima_protesta": 72,
       "racha_semanas_protesta": 0,
-      "rep_antamina_neg_4w": 0,
-      "rep_compromiso_4w": 0,
-      "proxima_fecha_critica": {
-        "evento": "Segunda vuelta regional (2 fórmulas más votadas)",
-        "tipo": "electoral",
-        "criticidad": "MEDIO-ALTO",
-        "fecha": "2026-12-06",
-        "evidencia_historica": "El riesgo depende de detonantes y margen entre finalistas. Estado: Oficial. Detonantes: Polarización entre finalistas, cuestionamiento de alianzas o fraude",
-        "fuente_url": "https://elperuano.pe/noticia/306580-jne-oficializa-el-6-de-diciembre-como-fecha-de-la-segunda-vuelta-regional"
-      },
-      "alerta_electoral": {
-        "fase": "Nueva campaña y jornada",
-        "periodo": "11 noviembre–6 diciembre 2026",
-        "riesgo": "Medio-alto",
-        "accion_recomendada": "Reactivar protocolo electoral completo y monitorear traslado de delegaciones"
-      }
+      "rep_antamina_neg_4w": 0.0,
+      "rep_compromiso_4w": 0.0,
+      "proxima_fecha_critica": null,
+      "alerta_electoral": null
     }
   ],
   "serie_tiempo": [
@@ -872,40 +838,72 @@
     {
       "ugt": "huallanca",
       "semana": "2026-10-18",
-      "prob": 0.3105,
-      "prob_suavizado": 0.250209,
+      "prob": 0.3251,
+      "prob_suavizado": 0.257509,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-10-25",
-      "prob": 0.3049,
-      "prob_suavizado": 0.277554,
+      "prob": 0.3198,
+      "prob_suavizado": 0.288654,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-11-01",
-      "prob": 0.2994,
-      "prob_suavizado": 0.288477,
+      "prob": 0.2971,
+      "prob_suavizado": 0.292877,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-11-08",
-      "prob": 0.294,
-      "prob_suavizado": 0.291239,
+      "prob": 0.2916,
+      "prob_suavizado": 0.292239,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-11-15",
       "prob": 0.5153,
-      "prob_suavizado": 0.403269,
+      "prob_suavizado": 0.403769,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huallanca",
+      "semana": "2026-11-22",
+      "prob": 0.5084,
+      "prob_suavizado": 0.456085,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huallanca",
+      "semana": "2026-11-29",
+      "prob": 0.2605,
+      "prob_suavizado": 0.358292,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huallanca",
+      "semana": "2026-12-06",
+      "prob": 0.2553,
+      "prob_suavizado": 0.306796,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huallanca",
+      "semana": "2026-12-13",
+      "prob": 0.1411,
+      "prob_suavizado": 0.223948,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
@@ -1632,41 +1630,73 @@
     {
       "ugt": "huarmey",
       "semana": "2026-10-18",
-      "prob": 0.7481,
-      "prob_suavizado": 0.668016,
+      "prob": 0.7201,
+      "prob_suavizado": 0.654016,
+      "nivel": "MEDIO",
+      "origen": "oof_backfill"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-10-25",
+      "prob": 0.805,
+      "prob_suavizado": 0.729508,
+      "nivel": "ALTO",
+      "origen": "oof_backfill"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-11-01",
+      "prob": 0.877,
+      "prob_suavizado": 0.803254,
+      "nivel": "ALTO",
+      "origen": "oof_backfill"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-11-08",
+      "prob": 0.8765,
+      "prob_suavizado": 0.839877,
+      "nivel": "ALTO",
+      "origen": "oof_backfill"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-11-15",
+      "prob": 0.9573,
+      "prob_suavizado": 0.898589,
+      "nivel": "ALTO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-11-22",
+      "prob": 0.8871,
+      "prob_suavizado": 0.892844,
+      "nivel": "ALTO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-11-29",
+      "prob": 0.7038,
+      "prob_suavizado": 0.798322,
       "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huarmey",
-      "semana": "2026-10-25",
-      "prob": 0.8338,
-      "prob_suavizado": 0.750908,
-      "nivel": "ALTO",
+      "semana": "2026-12-06",
+      "prob": 0.6896,
+      "prob_suavizado": 0.743961,
+      "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huarmey",
-      "semana": "2026-11-01",
-      "prob": 0.8886,
-      "prob_suavizado": 0.819754,
-      "nivel": "ALTO",
-      "origen": "scoring_modelo"
-    },
-    {
-      "ugt": "huarmey",
-      "semana": "2026-11-08",
-      "prob": 0.8834,
-      "prob_suavizado": 0.851577,
-      "nivel": "ALTO",
-      "origen": "scoring_modelo"
-    },
-    {
-      "ugt": "huarmey",
-      "semana": "2026-11-15",
-      "prob": 0.9594,
-      "prob_suavizado": 0.905489,
-      "nivel": "ALTO",
+      "semana": "2026-12-13",
+      "prob": 0.5627,
+      "prob_suavizado": 0.653331,
+      "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
@@ -2392,41 +2422,73 @@
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-10-18",
-      "prob": 0.9288,
-      "prob_suavizado": 0.828033,
+      "prob": 0.9235,
+      "prob_suavizado": 0.825383,
       "nivel": "ALTO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-10-25",
-      "prob": 0.8501,
-      "prob_suavizado": 0.839066,
+      "prob": 0.8389,
+      "prob_suavizado": 0.832141,
       "nivel": "ALTO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-01",
-      "prob": 0.7886,
-      "prob_suavizado": 0.813833,
+      "prob": 0.7823,
+      "prob_suavizado": 0.807221,
       "nivel": "MEDIO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-08",
-      "prob": 0.7707,
-      "prob_suavizado": 0.792267,
+      "prob": 0.7657,
+      "prob_suavizado": 0.78646,
       "nivel": "MEDIO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-15",
-      "prob": 0.8418,
-      "prob_suavizado": 0.817033,
+      "prob": 0.8319,
+      "prob_suavizado": 0.80918,
       "nivel": "ALTO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "mina_san_marcos",
+      "semana": "2026-11-22",
+      "prob": 0.828,
+      "prob_suavizado": 0.81859,
+      "nivel": "ALTO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "mina_san_marcos",
+      "semana": "2026-11-29",
+      "prob": 0.6212,
+      "prob_suavizado": 0.719895,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "mina_san_marcos",
+      "semana": "2026-12-06",
+      "prob": 0.6147,
+      "prob_suavizado": 0.667298,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "mina_san_marcos",
+      "semana": "2026-12-13",
+      "prob": 0.4475,
+      "prob_suavizado": 0.557399,
+      "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
@@ -3152,92 +3214,109 @@
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-10-18",
-      "prob": 0.5721,
-      "prob_suavizado": 0.465088,
+      "prob": 0.5604,
+      "prob_suavizado": 0.459238,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-10-25",
-      "prob": 0.5267,
-      "prob_suavizado": 0.495894,
+      "prob": 0.5175,
+      "prob_suavizado": 0.488369,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-11-01",
-      "prob": 0.5006,
-      "prob_suavizado": 0.498247,
+      "prob": 0.5103,
+      "prob_suavizado": 0.499334,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-11-08",
-      "prob": 0.4941,
-      "prob_suavizado": 0.496173,
+      "prob": 0.5037,
+      "prob_suavizado": 0.501517,
+      "nivel": "BAJO",
+      "origen": "oof_backfill"
+    },
+    {
+      "ugt": "valle_fortaleza",
+      "semana": "2026-11-15",
+      "prob": 0.6438,
+      "prob_suavizado": 0.572659,
+      "nivel": "MEDIO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "valle_fortaleza",
+      "semana": "2026-11-22",
+      "prob": 0.6375,
+      "prob_suavizado": 0.605079,
+      "nivel": "MEDIO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "valle_fortaleza",
+      "semana": "2026-11-29",
+      "prob": 0.3747,
+      "prob_suavizado": 0.48989,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "valle_fortaleza",
-      "semana": "2026-11-15",
-      "prob": 0.6441,
-      "prob_suavizado": 0.570137,
-      "nivel": "MEDIO",
+      "semana": "2026-12-06",
+      "prob": 0.3683,
+      "prob_suavizado": 0.429095,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "valle_fortaleza",
+      "semana": "2026-12-13",
+      "prob": 0.2184,
+      "prob_suavizado": 0.323747,
+      "nivel": "BAJO",
       "origen": "scoring_modelo"
     }
   ],
   "calibracion_modelo": [
     {
       "nivel": "BAJO",
-      "umbral": 0,
-      "n": 190,
-      "tasa_acierto": 0.4789,
-      "recall": 0.6842,
-      "descripcion": "prob < 0.63. tasa_acierto = % de semanas-UGT en BAJO SIN protesta en los 30 días siguientes; recall = % de las semanas sin protesta que cayeron en BAJO. OOF walk-forward, n total = 360."
+      "umbral": 0.0,
+      "n": 198,
+      "tasa_acierto": 0.5,
+      "recall": 0.6828,
+      "descripcion": "prob < 0.63. tasa_acierto = % de semanas-UGT en BAJO SIN protesta en los 30 días siguientes; recall = % de las semanas sin protesta que cayeron en BAJO. OOF walk-forward, n total = 376."
     },
     {
       "nivel": "MEDIO",
       "umbral": 0.63,
-      "n": 73,
-      "tasa_acierto": 0.6438,
-      "recall": 0.207,
-      "descripcion": "0.63 <= prob < 0.80 (MEDIO = tasa base OOF 63%: riesgo por encima del promedio). tasa_acierto = % con protesta; recall = % de las semanas con protesta que cayeron en MEDIO. OOF walk-forward, n total = 360."
+      "n": 76,
+      "tasa_acierto": 0.6316,
+      "recall": 0.2078,
+      "descripcion": "0.63 <= prob < 0.80 (MEDIO = tasa base OOF 61%: riesgo por encima del promedio). tasa_acierto = % con protesta; recall = % de las semanas con protesta que cayeron en MEDIO. OOF walk-forward, n total = 376."
     },
     {
       "nivel": "ALTO",
       "umbral": 0.8,
-      "n": 97,
-      "tasa_acierto": 0.8351,
-      "recall": 0.3568,
-      "descripcion": "prob >= 0.80. tasa_acierto = % de semanas-UGT en ALTO con protesta/bloqueo en los 30 días siguientes; recall = % de las semanas con protesta que cayeron en ALTO. OOF walk-forward, n total = 360."
+      "n": 102,
+      "tasa_acierto": 0.8235,
+      "recall": 0.3636,
+      "descripcion": "prob >= 0.80. tasa_acierto = % de semanas-UGT en ALTO con protesta/bloqueo en los 30 días siguientes; recall = % de las semanas con protesta que cayeron en ALTO. OOF walk-forward, n total = 376."
     }
   ],
   "calendario_fechas_criticas": [
-    {
-      "evento": "Segunda vuelta regional (2 fórmulas más votadas)",
-      "tipo": "electoral",
-      "criticidad": "MEDIO-ALTO",
-      "fecha": "2026-12-06",
-      "dias_restantes": 18,
-      "evidencia_historica": "El riesgo depende de detonantes y margen entre finalistas. Estado: Oficial. Detonantes: Polarización entre finalistas, cuestionamiento de alianzas o fraude",
-      "fuente_url": "https://elperuano.pe/noticia/306580-jne-oficializa-el-6-de-diciembre-como-fecha-de-la-segunda-vuelta-regional",
-      "ugts": [
-        "mina_san_marcos",
-        "huallanca",
-        "huarmey",
-        "valle_fortaleza"
-      ]
-    },
     {
       "evento": "Reclamos por carretera Antamina-Llata-Tingo Chico con desplazamiento hacia Yanacancha",
       "tipo": "paro / plantón / bloqueo",
       "criticidad": "ALTO",
       "fecha": "2027-09-25",
-      "dias_restantes": 311,
+      "dias_restantes": 283,
       "evidencia_historica": "El 30-31 de octubre de 2022 pobladores realizaron paro y protesta en el campamento Yanacancha. En septiembre de 2023 nuevamente llegaron hasta instalaciones de Antamina y se produjeron enfrentamientos con la PNP por la misma carretera.",
       "fuente_url": "https://ahora.com.pe/pobladores-de-huamalies-acataron-paro-preventivo-contra-minera-antamina/",
       "ugts": [
@@ -3249,7 +3328,7 @@
       "tipo": "protesta socioambiental",
       "criticidad": "ALTO",
       "fecha": "2027-11-01",
-      "dias_restantes": 348,
+      "dias_restantes": 320,
       "evidencia_historica": "En noviembre de 2023 más de 200 pobladores marcharon exigiendo emergencia sanitaria y señalando presunta relación con Antamina. Entre enero y febrero de 2024 se realizaron nuevas jornadas de protesta por la misma problemática. El conflicto continuó activo institucionalmente durante 2024 y 2025.",
       "fuente_url": "https://rpp.pe/peru/ancash/ancash-exigen-declaratoria-de-emergencia-sanitaria-por-casos-de-personas-contaminadas-con-arsenico-noticia-1517380",
       "ugts": [
@@ -3389,10 +3468,10 @@
     {
       "fecha": "2026-10-02",
       "ugt": "valle_fortaleza",
-      "evento": "Paro por alza de pasajes bloquea puente Parco y restringe tránsito entre Cátac y Huaraz",
+      "evento": "Manifestantes bloquean puente Parco por alza del costo de vida y pasajes",
       "tipo": "BLOQUEO",
       "severidad": "MEDIO",
-      "fuente_url": "https://n8n.to/VkVs"
+      "fuente_url": "https://acortar.link/klLMoy"
     },
     {
       "fecha": "2026-09-23",
@@ -3605,10 +3684,10 @@
     {
       "fecha": "2026-04-08",
       "ugt": "mina_san_marcos",
-      "evento": "Sanmarquinos envian carta notarial a Antamina por incumplimiento laboral",
+      "evento": "Frente de defensa denuncia incumplimiento laboral de Antamina",
       "tipo": "PROTESTA",
       "severidad": "ALTO",
-      "fuente_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid027uZgYC89wziQbks2npgjpPVU7n9fgXfUJHsHuirnPkogbib2JfccQzwFWEnTgyUul&id=100057328106252&__cft__[0]=AZZhWXnfuEt4zc2RryWdTDANV8eAfgHgebOBPnFSeQDeLYdfyXMntq2MjJJMGVUTQGfMQ1_ZgsTh9wn5rg5Pw_bgWo1qTuZAVgm9600J7fIkkNfmQc8hzH3rINyl-C3pm9YyEIVyhMWc-iVzH4qbyzRuRb2bl6-p0PMl0lCS8ce1xcC5iXyYHuN8XX3BzWPkuYc&__tn__=%2CO%2CP-R"
+      "fuente_url": "https://www.facebook.com/ojo.bolognesino/posts/pfbid02JFnNS49WGe2gEZmnz22YAJMLnTQTM6sYKi1U5nMdU3X7E5DjcjsrLoBMnzbizdfvl?__cft__[0]=AZbZt1owxFR03EJ9r2VRgmuabKuOgT7sQQvn0UKR4Aprm23J15Azd0iQXO59wiWZuq2X74hLqjio3QCgBEnlCaF5au25guFapXlaxc-af0Es4JaSpOsADZAd8Xw2SxpIPq6jSQMUCGlvZv7SLMNSZiFx1YZfgt5ZQTcg-Dm9idHsGWZBLTOhB3rH2oLDCW67dHs&__tn__=%2CO%2CP-R"
     },
     {
       "fecha": "2026-04-07",

@@ -413,6 +413,31 @@ button{outline:none}
     '</div>';
   }
 
+  // Avisos manuales (data/avisos.json): hechos que el modelo no incorpora.
+  // Un aviso se oculta solo al pasar `vigente_hasta`, o cuando el scoring avanza
+  // a una semana distinta de `semana_modelo`.
+  function avisosSection(){
+    var semana=state.data.meta&&state.data.meta.semana_mas_reciente;
+    var hoy=new Date(), hoyISO=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
+    var lista=(state.avisos||[]).filter(function(a){
+      return (!a.semana_modelo||a.semana_modelo===semana) && (!a.vigente_hasta||a.vigente_hasta>=hoyISO);
+    });
+    if(!lista.length) return '';
+    return '<section role="note" aria-label="Alertas no incluidas en el modelo" style="margin-top:12px;background:var(--hi-soft);border:1px solid color-mix(in srgb,var(--hi) 35%,transparent);border-left:5px solid var(--hi);border-radius:10px;padding:14px 18px;color:var(--text)">'+
+      '<div style="font-size:14px;font-weight:800;color:var(--hi)">Alertas vigentes que el modelo no incluye</div>'+
+      '<div style="font-size:12.5px;font-weight:500;margin-top:3px">Las probabilidades de abajo no reflejan estos hechos. Téngalos en cuenta aunque el nivel de la UGT sea bajo.</div>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 26px;margin-top:12px">'+
+      lista.map(function(a){
+        var url=/^https?:\/\//.test(a.fuente_url||'')?a.fuente_url:'';
+        return '<div style="font-size:12.5px;line-height:1.5">'+
+          '<div style="font-size:13px;font-weight:800">'+esc(a.titulo)+'</div>'+
+          '<div style="margin-top:3px">'+esc(a.texto)+'</div>'+
+          '<div style="margin-top:4px;color:var(--sub)"><strong>Por qué no está en el modelo:</strong> '+esc(a.motivo)+'</div>'+
+          '<div style="margin-top:4px;color:var(--sub)">Reportado el '+esc(fmtDayMonth(parseYMD(a.fecha),true))+(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Ver fuente</a>':'')+'</div>'+
+        '</div>';
+      }).join('')+'</div></section>';
+  }
+
   function mainChartSection(){
     var zonas=todasZonas();
     var rb=realBounds();
@@ -746,7 +771,7 @@ button{outline:none}
       html = shell(header()+
         '<div style="margin-top:24px;text-align:center;color:var(--muted);font-size:13px;padding:60px 0">Cargando datos del tablero…</div>');
     } else {
-      html = shell(header()+banner()+mainChartSection()+kpiSection()+mapRankingDetail()+tableSection()+actoresSection()+sourcesSection()+footer());
+      html = shell(header()+banner()+avisosSection()+mainChartSection()+kpiSection()+mapRankingDetail()+tableSection()+actoresSection()+sourcesSection()+footer());
     }
     root.innerHTML = html;
     wireMainChart();
@@ -829,6 +854,12 @@ button{outline:none}
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(data){ state.data=data; render(); })
     .catch(function(err){ state.loadError=err; render(); });
+
+  // Opcional: si falta o falla, el tablero funciona igual, sin avisos.
+  fetch('./data/avisos.json?v='+Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){ state.avisos=d.avisos||[]; render(); })
+    .catch(function(err){ console.warn('avisos.json no disponible',err); });
 })();
 </script>
 </body>

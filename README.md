@@ -21,9 +21,17 @@ pero ya no es necesario: el script lee el paquete del modelo directamente.
 3. Desde esta carpeta:
    `git add data/data.json && git commit -m "scoring YYYY-MM-DD" && git push`
 
+## Avisos manuales
+
+`data/avisos.json` muestra arriba del tablero hechos que el modelo no incluye. Cada aviso se oculta solo:
+- `semana_modelo`: se ve mientras el scoring siga en esa semana.
+- `vigente_hasta`: se ve hasta esa fecha.
+
+Revisarlo en cada actualización semanal.
+
 ## Configuración
 
-- **Modelo:** v2 (2026-11-18) · Logistic Regression · horizonte 30 días · `y_30`
+- **Modelo:** v2 (reentrenado 2026-12-16) · Logistic Regression · horizonte 30 días · `y_30`
 - **Umbrales:** ALTO ≥ 80% · MEDIO 63–79% · BAJO < 63% (se leen de `modelo_meta.json`)
 - **Semana:** se identifica por su domingo de cierre (`YYYY-MM-DD`)
 - **Google Sheet ID (fuente alternativa):** `1MynxHolQszQYAoGn9V6XhpelN7ru2AxybzqUtp6soPg`
