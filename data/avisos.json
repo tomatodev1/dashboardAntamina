@@ -1,17 +1,16 @@
 {
   "avisos": [
     {
-      "titulo": "Cátac (UGT Valle Fortaleza): paro de transportistas de carga pesada",
+      "titulo": "Reunión de la mesa técnica por el paro de transportistas en Cátac",
+      "evento": "Reunión de la mesa técnica por el paro de transportistas en Cátac",
       "fecha": "2026-12-15",
       "texto": "Iniciaron un paro de 48 horas con restricción al paso de camiones. Lo suspendieron temporalmente el mismo día tras instalar una mesa técnica; la próxima reunión es el 18 de diciembre.",
-      "motivo": "Ocurrió después del corte de datos (12 de diciembre).",
       "fuente_url": "https://www.facebook.com/VisionInformaHoy/posts/pfbid02zCpKf9J4vtbFKNC4L6eJVSR2NTpUnpZ2TPAU5Z2Eh85LFez8uzJpC7FmF6Sp61ubl",
-      "semana_modelo": "2026-12-13",
-      "ugt": "valle_fortaleza",
-      "evento": "Paro de transportistas en Cátac (15 dic), suspendido temporalmente; reunión el 18 dic.",
+      "vigente_hasta": "2026-12-18",
       "fecha_critica": "2026-12-18",
       "criticidad": "ALTO",
-      "nota_calendario": "Fecha de la próxima reunión de la mesa técnica de diálogo."
+      "nota_calendario": "El paro del 15 de diciembre se suspendió temporalmente. La reunión puede definir si se reactiva.",
+      "ugt_calendario": "valle_fortaleza"
     },
     {
       "titulo": "Llata, Huamalíes (asignado a UGT Huallanca): paro provincial de 72 horas anunciado",

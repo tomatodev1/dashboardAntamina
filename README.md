@@ -21,6 +21,11 @@ pero ya no es necesario: el script lee el paquete del modelo directamente.
 3. Desde esta carpeta:
    `git add data/data.json && git commit -m "scoring YYYY-MM-DD" && git push`
 
+### Corte entre semana (puntaje provisional)
+
+En el repo ML: `python export_dashboard.py --actualizar-fuentes --fecha-corte YYYY-MM-DD --semana-en-curso`.
+Luego, aquí: `python scripts/export_sheet_antamina.py --desde-carpeta "C:/proyectos/ML alertas/export_dashboard"`.
+
 ## Avisos manuales
 
 `data/avisos.json` guarda hechos que el modelo no incluye. Se ven en el detalle de la UGT (`ugt`) y en las próximas fechas críticas (`fecha_critica`). Cada aviso se oculta solo:
@@ -29,7 +34,7 @@ pero ya no es necesario: el script lee el paquete del modelo directamente.
 
 No cambian la probabilidad del modelo.
 
-Revisarlo en cada actualización semanal.
+`ugt_calendario` asigna la zona solo en las fechas críticas. Revisarlo en cada actualización semanal.
 
 ## Complemento de noticias
 

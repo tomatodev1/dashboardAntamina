@@ -132,7 +132,7 @@ button{outline:none}
     if(ultimo){
       var dias=Math.round((hoyMs-parseYMD(ultimo.fecha))/DAY_MS);
       if(dias>=0 && dias<=14){
-        clausulas.push('el reporte más reciente ("'+ultimo.evento+'") fue '+(dias===0?'el último día de la semana activa':dias===1?'1 día antes del cierre de la semana activa':dias+' días antes del cierre de la semana activa'));
+        clausulas.push('el reporte más reciente ("'+ultimo.evento+'") fue '+(dias===0?'el mismo día del corte de datos':dias===1?'1 día antes del corte de datos':dias+' días antes del corte de datos'));
       }
     }
 
@@ -194,7 +194,7 @@ button{outline:none}
       var dias=Math.round((parseYMD(a.fecha_critica)-parseYMD(hoyLocalISO()))/DAY_MS);
       if(dias<0) return;
       list.push({evento:a.evento||a.titulo, criticidad:a.criticidad, fecha:a.fecha_critica, dias_restantes:dias,
-        evidencia_historica:a.nota_calendario, fuente_url:a.fuente_url, ugts:a.ugt?[a.ugt]:[]});
+        evidencia_historica:a.nota_calendario, fuente_url:a.fuente_url, ugts:(a.ugt||a.ugt_calendario)?[a.ugt||a.ugt_calendario]:[]});
     });
     list.sort(function(a,b){ return (a.fecha||a.fecha_periodo||'')<(b.fecha||b.fecha_periodo||'')?-1:1; });
     return list;
@@ -285,7 +285,7 @@ button{outline:none}
     if(showCorte){
       var xCorte=X(trueMaxMs);
       svg+='<line x1="'+xCorte+'" x2="'+xCorte+'" y1="'+padT+'" y2="'+(padT+H)+'" style="stroke:var(--med)" stroke-width="1.4" stroke-dasharray="4 3" opacity=".8"></line>';
-      svg+='<text x="'+xCorte+'" y="'+(padT-6)+'" text-anchor="'+(showForecast?'start':'middle')+'" style="fill:var(--med);font-size:9.5px;font-weight:700">'+(showForecast?'Hoy · pronóstico →':'Hoy')+'</text>';
+      svg+='<text x="'+xCorte+'" y="'+(padT-6)+'" text-anchor="'+(showForecast?'start':'middle')+'" style="fill:var(--med);font-size:9.5px;font-weight:700">'+(showForecast?'Pronóstico →':'Hoy')+'</text>';
       if(showForecast){
         svg+='<rect x="'+xCorte+'" y="'+padT+'" width="'+((cw-padR)-xCorte)+'" height="'+H+'" style="fill:var(--med);opacity:.08"></rect>';
       }
@@ -415,7 +415,7 @@ button{outline:none}
         (semana?(
         '<div style="display:flex;align-items:center;gap:7px;background:var(--lo-soft);color:var(--lo);border:1px solid var(--border);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600">'+
           '<span style="width:7px;height:7px;border-radius:50%;background:var(--lo);box-shadow:0 0 0 3px color-mix(in srgb,var(--lo) 22%,transparent)"></span>'+
-          'Semana activa · '+esc(semana)+'</div>'):'')+
+          'Datos al '+esc(semana)+'</div>'):'')+
         '<button data-action="toggle-theme" style="display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:8px 13px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)">'+
           '<span style="width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);background:'+(dark?'var(--accent)':'transparent')+'"></span>'+
           (dark?'Modo claro':'Modo oscuro')+'</button>'+
@@ -494,7 +494,7 @@ button{outline:none}
           '<div style="display:flex;gap:7px;flex-wrap:wrap">'+rangoBtns+'</div></div>'+
       '</div>'+
       buildMainChart()+
-      '<div style="font-size:10.5px;color:var(--muted);margin-top:8px">El modelo usa señales como protestas recientes, reportes de relacionamiento comunitario, el calendario de fechas críticas y el contexto electoral; se actualiza cada semana (pase el cursor para ver el valor exacto). Todo el histórico se calculó con el mismo modelo de forma consistente, sin saltos artificiales.</div>'+
+      '<div style="font-size:10.5px;color:var(--muted);margin-top:8px">El modelo usa señales como protestas recientes, reportes de relacionamiento comunitario, el calendario de fechas críticas y el contexto electoral; se actualiza cada semana (pase el cursor para ver el valor exacto). Todo el histórico se calculó con el mismo modelo de forma consistente, sin saltos artificiales.'+(rb&&new Date(rb.trueMaxMs).getUTCDay()!==0?' <strong>El último punto ('+fmtDayMonth(rb.trueMaxMs,false)+') es provisional: la semana aún no cierra.</strong>':'')+'</div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'+legendBtns+'</div>'+
     '</section>';
   }

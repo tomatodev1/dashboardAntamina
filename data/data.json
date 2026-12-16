@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generado_en": "2026-12-16T13:09:52Z",
+    "generado_en": "2026-12-16T13:58:26Z",
     "fuente": "paquete local export_dashboard (modelo 2026-12-16)",
     "sheet_id": null,
     "modelo": "logistic_regression",
@@ -9,13 +9,13 @@
     "umbral_alto": 0.8,
     "umbral_medio": 0.63,
     "n_niveles": 3,
-    "semana_mas_reciente": "2026-12-13",
+    "semana_mas_reciente": "2026-12-16",
     "metricas_oof": {
-      "auc": 0.6459,
-      "brier": 0.2334,
-      "pr_auc": 0.7568
+      "auc": 0.6406,
+      "brier": 0.2362,
+      "pr_auc": 0.7486
     },
-    "entrenado_hasta": "2026-11-08",
+    "entrenado_hasta": "2026-11-15",
     "actores_criticos_actualizado": "2026-12-16"
   },
   "zonas": [
@@ -26,13 +26,13 @@
       "color": "#5b9cf6",
       "mapa_x": 59.4,
       "mapa_y": 19.0,
-      "prob_actual": 0.4475,
-      "nivel_riesgo": "BAJO",
-      "semana": "2026-12-13",
-      "tendencia_delta": -0.1672,
+      "prob_actual": 0.6953,
+      "nivel_riesgo": "MEDIO",
+      "semana": "2026-12-16",
+      "tendencia_delta": 0.2319,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 59,
+      "dias_desde_ultima_protesta": 62,
       "racha_semanas_protesta": 0,
       "rep_antamina_neg_4w": 0.0,
       "rep_compromiso_4w": 0.0,
@@ -53,13 +53,13 @@
       "color": "#a78bfa",
       "mapa_x": 68.0,
       "mapa_y": 54.5,
-      "prob_actual": 0.1411,
+      "prob_actual": 0.3208,
       "nivel_riesgo": "BAJO",
-      "semana": "2026-12-13",
-      "tendencia_delta": -0.1142,
+      "semana": "2026-12-16",
+      "tendencia_delta": 0.1692,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 140,
+      "dias_desde_ultima_protesta": 143,
       "racha_semanas_protesta": 0,
       "rep_antamina_neg_4w": 0.0,
       "rep_compromiso_4w": 0.0,
@@ -73,13 +73,13 @@
       "color": "#f87171",
       "mapa_x": 23.0,
       "mapa_y": 65.2,
-      "prob_actual": 0.5627,
-      "nivel_riesgo": "BAJO",
-      "semana": "2026-12-13",
-      "tendencia_delta": -0.1269,
+      "prob_actual": 0.778,
+      "nivel_riesgo": "MEDIO",
+      "semana": "2026-12-16",
+      "tendencia_delta": 0.2079,
       "n_eventos_1w": 0,
       "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 28,
+      "dias_desde_ultima_protesta": 31,
       "racha_semanas_protesta": 0,
       "rep_antamina_neg_4w": 0.0,
       "rep_compromiso_4w": 0.0,
@@ -100,14 +100,14 @@
       "color": "#34d399",
       "mapa_x": 50.2,
       "mapa_y": 50.4,
-      "prob_actual": 0.2184,
+      "prob_actual": 0.6159,
       "nivel_riesgo": "BAJO",
-      "semana": "2026-12-13",
-      "tendencia_delta": -0.1499,
-      "n_eventos_1w": 0,
-      "n_eventos_4w": 0,
-      "dias_desde_ultima_protesta": 72,
-      "racha_semanas_protesta": 0,
+      "semana": "2026-12-16",
+      "tendencia_delta": 0.3802,
+      "n_eventos_1w": 1,
+      "n_eventos_4w": 1,
+      "dias_desde_ultima_protesta": 1,
+      "racha_semanas_protesta": 1,
       "rep_antamina_neg_4w": 0.0,
       "rep_compromiso_4w": 0.0,
       "proxima_fecha_critica": null,
@@ -870,40 +870,48 @@
     {
       "ugt": "huallanca",
       "semana": "2026-11-15",
-      "prob": 0.5153,
-      "prob_suavizado": 0.403769,
+      "prob": 0.5187,
+      "prob_suavizado": 0.405469,
       "nivel": "BAJO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-11-22",
-      "prob": 0.5084,
-      "prob_suavizado": 0.456085,
+      "prob": 0.4375,
+      "prob_suavizado": 0.421485,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-11-29",
-      "prob": 0.2605,
-      "prob_suavizado": 0.358292,
+      "prob": 0.221,
+      "prob_suavizado": 0.321242,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-12-06",
-      "prob": 0.2553,
-      "prob_suavizado": 0.306796,
+      "prob": 0.2166,
+      "prob_suavizado": 0.268921,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huallanca",
       "semana": "2026-12-13",
-      "prob": 0.1411,
-      "prob_suavizado": 0.223948,
+      "prob": 0.1516,
+      "prob_suavizado": 0.210261,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huallanca",
+      "semana": "2026-12-16",
+      "prob": 0.3208,
+      "prob_suavizado": 0.26553,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
@@ -1662,41 +1670,49 @@
     {
       "ugt": "huarmey",
       "semana": "2026-11-15",
-      "prob": 0.9573,
-      "prob_suavizado": 0.898589,
+      "prob": 0.9572,
+      "prob_suavizado": 0.898539,
       "nivel": "ALTO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "huarmey",
       "semana": "2026-11-22",
-      "prob": 0.8871,
-      "prob_suavizado": 0.892844,
+      "prob": 0.8436,
+      "prob_suavizado": 0.871069,
       "nivel": "ALTO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huarmey",
       "semana": "2026-11-29",
-      "prob": 0.7038,
-      "prob_suavizado": 0.798322,
+      "prob": 0.6352,
+      "prob_suavizado": 0.753135,
       "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huarmey",
       "semana": "2026-12-06",
-      "prob": 0.6896,
-      "prob_suavizado": 0.743961,
-      "nivel": "MEDIO",
+      "prob": 0.6197,
+      "prob_suavizado": 0.686417,
+      "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "huarmey",
       "semana": "2026-12-13",
-      "prob": 0.5627,
-      "prob_suavizado": 0.653331,
+      "prob": 0.5701,
+      "prob_suavizado": 0.628259,
       "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "huarmey",
+      "semana": "2026-12-16",
+      "prob": 0.778,
+      "prob_suavizado": 0.703129,
+      "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
@@ -2454,41 +2470,49 @@
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-15",
-      "prob": 0.8319,
-      "prob_suavizado": 0.80918,
+      "prob": 0.8417,
+      "prob_suavizado": 0.81408,
       "nivel": "ALTO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-22",
-      "prob": 0.828,
-      "prob_suavizado": 0.81859,
-      "nivel": "ALTO",
+      "prob": 0.7784,
+      "prob_suavizado": 0.79624,
+      "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-11-29",
-      "prob": 0.6212,
-      "prob_suavizado": 0.719895,
+      "prob": 0.5616,
+      "prob_suavizado": 0.67892,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-12-06",
-      "prob": 0.6147,
-      "prob_suavizado": 0.667298,
+      "prob": 0.5553,
+      "prob_suavizado": 0.61711,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "mina_san_marcos",
       "semana": "2026-12-13",
-      "prob": 0.4475,
-      "prob_suavizado": 0.557399,
+      "prob": 0.4634,
+      "prob_suavizado": 0.540255,
       "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "mina_san_marcos",
+      "semana": "2026-12-16",
+      "prob": 0.6953,
+      "prob_suavizado": 0.617778,
+      "nivel": "MEDIO",
       "origen": "scoring_modelo"
     },
     {
@@ -3246,40 +3270,48 @@
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-11-15",
-      "prob": 0.6438,
-      "prob_suavizado": 0.572659,
+      "prob": 0.6547,
+      "prob_suavizado": 0.578109,
       "nivel": "MEDIO",
-      "origen": "scoring_modelo"
+      "origen": "oof_backfill"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-11-22",
-      "prob": 0.6375,
-      "prob_suavizado": 0.605079,
-      "nivel": "MEDIO",
+      "prob": 0.5731,
+      "prob_suavizado": 0.575604,
+      "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-11-29",
-      "prob": 0.3747,
-      "prob_suavizado": 0.48989,
+      "prob": 0.3287,
+      "prob_suavizado": 0.452152,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-12-06",
-      "prob": 0.3683,
-      "prob_suavizado": 0.429095,
+      "prob": 0.3231,
+      "prob_suavizado": 0.387626,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     },
     {
       "ugt": "valle_fortaleza",
       "semana": "2026-12-13",
-      "prob": 0.2184,
-      "prob_suavizado": 0.323747,
+      "prob": 0.2357,
+      "prob_suavizado": 0.311663,
+      "nivel": "BAJO",
+      "origen": "scoring_modelo"
+    },
+    {
+      "ugt": "valle_fortaleza",
+      "semana": "2026-12-16",
+      "prob": 0.6159,
+      "prob_suavizado": 0.463782,
       "nivel": "BAJO",
       "origen": "scoring_modelo"
     }
@@ -3288,26 +3320,26 @@
     {
       "nivel": "BAJO",
       "umbral": 0.0,
-      "n": 198,
-      "tasa_acierto": 0.5,
-      "recall": 0.6828,
-      "descripcion": "prob < 0.63. tasa_acierto = % de semanas-UGT en BAJO SIN protesta en los 30 días siguientes; recall = % de las semanas sin protesta que cayeron en BAJO. OOF walk-forward, n total = 376."
+      "n": 199,
+      "tasa_acierto": 0.5025,
+      "recall": 0.6757,
+      "descripcion": "prob < 0.63. tasa_acierto = % de semanas-UGT en BAJO SIN protesta en los 30 días siguientes; recall = % de las semanas sin protesta que cayeron en BAJO. OOF walk-forward, n total = 380."
     },
     {
       "nivel": "MEDIO",
       "umbral": 0.63,
-      "n": 76,
-      "tasa_acierto": 0.6316,
-      "recall": 0.2078,
-      "descripcion": "0.63 <= prob < 0.80 (MEDIO = tasa base OOF 61%: riesgo por encima del promedio). tasa_acierto = % con protesta; recall = % de las semanas con protesta que cayeron en MEDIO. OOF walk-forward, n total = 376."
+      "n": 77,
+      "tasa_acierto": 0.6364,
+      "recall": 0.2112,
+      "descripcion": "0.63 <= prob < 0.80 (MEDIO = tasa base OOF 61%: riesgo por encima del promedio). tasa_acierto = % con protesta; recall = % de las semanas con protesta que cayeron en MEDIO. OOF walk-forward, n total = 380."
     },
     {
       "nivel": "ALTO",
       "umbral": 0.8,
-      "n": 102,
-      "tasa_acierto": 0.8235,
-      "recall": 0.3636,
-      "descripcion": "prob >= 0.80. tasa_acierto = % de semanas-UGT en ALTO con protesta/bloqueo en los 30 días siguientes; recall = % de las semanas con protesta que cayeron en ALTO. OOF walk-forward, n total = 376."
+      "n": 104,
+      "tasa_acierto": 0.8077,
+      "recall": 0.3621,
+      "descripcion": "prob >= 0.80. tasa_acierto = % de semanas-UGT en ALTO con protesta/bloqueo en los 30 días siguientes; recall = % de las semanas con protesta que cayeron en ALTO. OOF walk-forward, n total = 380."
     }
   ],
   "calendario_fechas_criticas": [
@@ -3337,6 +3369,14 @@
     }
   ],
   "eventos_historicos": [
+    {
+      "fecha": "2026-12-15",
+      "ugt": "valle_fortaleza",
+      "evento": "Transportistas de carga pesada de Áncash exigen una mesa técnica y han restringido el paso de tráileres en la zona.",
+      "tipo": "PROTESTA",
+      "severidad": "ALTO",
+      "fuente_url": "https://m.facebook.com/Noticias1160/posts/pfbid0KCCiBVbWQEVTyqvGsVbj1AZGMvHRkrsZGD1T2aLrBWRWQN1x367U3RmyxSU1YoBnl"
+    },
     {
       "fecha": "2026-11-15",
       "ugt": "huarmey",
@@ -3468,10 +3508,10 @@
     {
       "fecha": "2026-10-02",
       "ugt": "valle_fortaleza",
-      "evento": "Manifestantes bloquean puente Parco por alza del costo de vida y pasajes",
-      "tipo": "BLOQUEO",
+      "evento": "Protesta en Cátac restringe tránsito hacia Huaraz por reclamo sobre tarifas de pasajes",
+      "tipo": "PROTESTA",
       "severidad": "MEDIO",
-      "fuente_url": "https://acortar.link/klLMoy"
+      "fuente_url": "https://n8n.to/Ih5W"
     },
     {
       "fecha": "2026-09-23",
@@ -3756,10 +3796,10 @@
     {
       "fecha": "2026-02-27",
       "ugt": "huarmey",
-      "evento": "Puente Cuscus colapsa por crecida del rio Huarmey",
+      "evento": "Cuestionan a Antamina por falta de apoyo ante riesgo de inundacion",
       "tipo": "PROTESTA",
-      "severidad": "MEDIO",
-      "fuente_url": "https://n9.cl/wvw46o"
+      "severidad": "ALTO",
+      "fuente_url": "https://www.facebook.com/ancashaldia/posts/pfbid0N5gBhdmNeorLWSrRLQc1aCcFn2XGp9eajC3mDyau7fGTyxwD4CbBwksxxhuADaGel?__cft__[0]=AZYA-AufhpEjMqes0HIJU9dlRV3m69Yr1OhSObFW1ehDY8z-eog9dLegoDrrKJpbOlibxJ3-EMJphsUGRz6XtYSLToy0GcRG7gh9AJCg7BDlzeXMDvnwrxQ4-GdPpQ4yG5-hEMlLWUsWImjV7m4QM4q5xsm3r0abN3j8Bz0ENubXUOfLh1EbQdL8GXCWTihp-yA&__tn__=%2CO%2CP-R"
     },
     {
       "fecha": "2026-02-25",
@@ -4212,10 +4252,10 @@
     {
       "fecha": "2025-09-18",
       "ugt": "mina_san_marcos",
-      "evento": "Comunidades denuncian ampliación de Antamina y falta de agua en San Marcos y Conchucos",
+      "evento": "Fiscalía investiga a comuneros por actos vandálicos contra Antamina",
       "tipo": "PROTESTA",
       "severidad": "ALTO",
-      "fuente_url": "https://www.facebook.com/conchucos.descubierto/posts/122159582390609764?__cft__[0]=AZVD7DB4pvWUBg5XZ6idNoTlKHjNtLESLRSQy9eS2QbAHZvfeMbqBqgd0AX5p1BXHCENH1AuxqXrxd3osR1nnyuSbTVaDhlFFf12SxsIzP1J3UgLtxHXPxAmd7l_kLW3KPqjXIpLcvgAuSgTzZM4MW1kKY6ZlGpMB87go5BvcrHsig&__tn__=%2CO%2CP-R"
+      "fuente_url": "https://tinyurl.com/mr2saa39"
     },
     {
       "fecha": "2025-09-17",
